@@ -12,7 +12,9 @@
     "vue": "^3.4.3"
   },
   "devDependencies": {
+    "fast-glob": "^3.3.3",
     "fighting-design": "^0.67.1",
+    "gray-matter": "^4.0.3",
     "sass": "^1.66.1",
     "vite": "^4.3.9"
   }

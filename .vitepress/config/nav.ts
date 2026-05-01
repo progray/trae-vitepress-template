@@ -8,5 +8,10 @@ export const nav = [
     text: '文档',
     activeMatch: '/docs/',
     link: '/docs/hello'
+  },
+  {
+    text: '分类',
+    activeMatch: '/categories',
+    link: '/categories'
   }
 ]

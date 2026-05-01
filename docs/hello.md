@@ -1,3 +1,9 @@
+---
+title: Hello
+category: 入门指南
+date: 2026-01-15
+---
+
 # Hello
 
 ## 前言
