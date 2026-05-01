@@ -1,4 +1,5 @@
 import type { UserConfigExport } from 'vite'
+import { categoriesPlugin } from './.vitepress/plugin/categories'
 
 
 export default (): UserConfigExport => {
@@ -9,5 +10,8 @@ export default (): UserConfigExport => {
     optimizeDeps: {
       exclude: ['vitepress']
     },
+    plugins: [
+      categoriesPlugin()
+    ]
   }
 }
