@@ -1,21 +1,23 @@
 <template>
   <div v-if="hasCategory" class="vp-article-categories">
     <div class="vp-article-category-label">本文分类：</div>
-    <router-link 
-      :to="categoryLink" 
+    <a 
+      :href="categoryLink" 
       class="vp-article-category-tag"
+      @click.prevent="navigateToCategory"
     >
       <span class="vp-category-icon">📁</span>
       <span>{{ category }}</span>
-    </router-link>
+    </a>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, useRouter } from 'vitepress'
 
 const { frontmatter, page } = useData()
+const router = useRouter()
 
 const category = computed(() => {
   return (frontmatter.value.category as string) || ''
@@ -26,8 +28,12 @@ const hasCategory = computed(() => {
 })
 
 const categoryLink = computed(() => {
-  return `/categories#${encodeURIComponent(category.value)}`
+  return '/categories'
 })
+
+const navigateToCategory = () => {
+  router.go(categoryLink.value)
+}
 </script>
 
 <style scoped lang="scss">

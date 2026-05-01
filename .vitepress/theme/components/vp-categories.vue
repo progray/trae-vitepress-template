@@ -27,15 +27,16 @@
         
         <transition name="slide">
           <div v-if="expandedCategories.has(category.name)" class="vp-category-articles">
-            <router-link 
+            <a 
               v-for="article in category.articles" 
               :key="article.path"
-              :to="article.path"
+              :href="article.path"
               class="vp-category-article-link"
+              @click.prevent="navigateTo(article.path)"
             >
               <span class="vp-article-title">{{ article.title }}</span>
               <span v-if="article.date" class="vp-article-date">{{ article.date }}</span>
-            </router-link>
+            </a>
           </div>
         </transition>
       </div>
@@ -45,16 +46,83 @@
 
 <script setup lang="ts">
 import { ref, onMounted, type Ref } from 'vue'
+import { useRouter } from 'vitepress'
 import type { CategoryInfo } from '../../plugin/categories'
 
+const router = useRouter()
 const categories: Ref<CategoryInfo[]> = ref([])
 const loading = ref(true)
 const expandedCategories = ref<Set<string>>(new Set())
 
 const loadCategories = async () => {
   try {
-    const mod = await import('virtual:categories-data')
-    categories.value = mod.categoriesData.categories
+    const modules = import.meta.glob('/docs/**/*.md', { eager: true, as: 'raw' }) as Record<string, string>
+    const rootModules = import.meta.glob('/*.md', { eager: true, as: 'raw' }) as Record<string, string>
+    
+    const allModules = { ...modules, ...rootModules }
+    const categoryMap = new Map<string, any[]>()
+    const articles: any[] = []
+
+    for (const [filePath, content] of Object.entries(allModules)) {
+      if (filePath.includes('node_modules') || filePath.includes('.vitepress')) {
+        continue
+      }
+
+      const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+      
+      let title = ''
+      let category = '未分类'
+      let date = ''
+
+      if (frontmatterMatch) {
+        const frontmatterStr = frontmatterMatch[1]
+        const titleMatch = frontmatterStr.match(/^title:\s*(.+)$/m)
+        const categoryMatch = frontmatterStr.match(/^category:\s*(.+)$/m)
+        const dateMatch = frontmatterStr.match(/^date:\s*(.+)$/m)
+        
+        if (titleMatch) title = titleMatch[1].trim()
+        if (categoryMatch) category = categoryMatch[1].trim()
+        if (dateMatch) date = dateMatch[1].trim()
+      }
+
+      if (!title) {
+        const titleFromContent = content.match(/^#\s+(.+)$/m)
+        if (titleFromContent) {
+          title = titleFromContent[1].trim()
+        }
+      }
+
+      const urlPath = filePath.replace(/\.md$/, '')
+
+      const article = {
+        title: title || filePath.split('/').pop()?.replace('.md', '') || 'Untitled',
+        path: urlPath,
+        category,
+        date: date || undefined
+      }
+
+      articles.push(article)
+
+      if (!categoryMap.has(category)) {
+        categoryMap.set(category, [])
+      }
+      categoryMap.get(category)!.push(article)
+    }
+
+    const categoryList: CategoryInfo[] = Array.from(categoryMap.entries())
+      .map(([name, articleList]) => ({
+        name,
+        count: articleList.length,
+        articles: articleList.sort((a, b) => {
+          if (a.date && b.date) {
+            return new Date(b.date).getTime() - new Date(a.date).getTime()
+          }
+          return 0
+        })
+      }))
+      .sort((a, b) => b.count - a.count)
+
+    categories.value = categoryList
   } catch (e) {
     console.error('Failed to load categories:', e)
     categories.value = []
@@ -69,6 +137,10 @@ const toggleCategory = (categoryName: string) => {
   } else {
     expandedCategories.value.add(categoryName)
   }
+}
+
+const navigateTo = (path: string) => {
+  router.go(path)
 }
 
 onMounted(() => {
