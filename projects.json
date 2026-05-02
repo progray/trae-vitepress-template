@@ -1,0 +1,105 @@
+{
+  "$schema": "./.vitepress/config/projects.schema.json",
+  "projects": [
+    {
+      "id": "trae-ai-studio",
+      "name": "Trae AI Studio",
+      "description": "基于大语言模型的智能代码助手，支持多语言代码生成、重构建议和代码审查功能。",
+      "status": "Development",
+      "techStack": ["Vue 3", "TypeScript", "Monaco Editor", "OpenAI API", "Vite"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20AI%20code%20editor%20interface%20with%20dark%20theme%20showing%20code%20suggestions&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/trae-ai/studio",
+      "demoUrl": "https://trae.dev"
+    },
+    {
+      "id": "quantum-visualizer",
+      "name": "Quantum Visualizer",
+      "description": "量子计算可视化工具，直观展示量子比特状态、量子门操作和量子算法执行过程。",
+      "status": "Development",
+      "techStack": ["React", "Three.js", "WebGL", "D3.js", "Node.js"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=quantum%20computing%20visualization%20with%20glowing%20quantum%20bits%20and%20circuit%20diagrams&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/quantum-lab/visualizer",
+      "demoUrl": "https://quantum-visualizer.io"
+    },
+    {
+      "id": "neural-network-playground",
+      "name": "Neural Network Playground",
+      "description": "交互式神经网络可视化平台，实时训练和可视化简单神经网络的学习过程。",
+      "status": "Development",
+      "techStack": ["Svelte", "TensorFlow.js", "Canvas API", "Web Workers"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=neural%20network%20visualization%20with%20connected%20nodes%20and%20activations%20flowing&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/ml-tools/nn-playground",
+      "demoUrl": "https://nn-playground.dev"
+    },
+    {
+      "id": "internal-dashboard",
+      "name": "Internal Dashboard",
+      "description": "团队内部管理仪表盘，整合项目进度、成员绩效、资源使用等多维度数据可视化。",
+      "status": "Internal",
+      "techStack": ["Vue 3", "Pinia", "ECharts", "Element Plus", "Go"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=business%20analytics%20dashboard%20with%20charts%20graphs%20and%20data%20widgets&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/internal-team/dashboard",
+      "demoUrl": null
+    },
+    {
+      "id": "knowledge-base",
+      "name": "Knowledge Base System",
+      "description": "企业级知识库管理系统，支持 Markdown 编辑、版本控制、全文检索和权限管理。",
+      "status": "Internal",
+      "techStack": ["Next.js", "Prisma", "PostgreSQL", "MeiliSearch", "TailwindCSS"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=knowledge%20base%20documentation%20interface%20with%20sidebar%20navigation%20and%20markdown%20preview&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/internal-team/knowledge-base",
+      "demoUrl": null
+    },
+    {
+      "id": "ui-component-library",
+      "name": "Aurora UI",
+      "description": "现代化 Vue 3 组件库，提供 50+ 高质量组件，支持主题定制、无障碍访问和暗色模式。",
+      "status": "Public",
+      "techStack": ["Vue 3", "TypeScript", "Vite", "Storybook", "Vitest"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20UI%20component%20library%20showcase%20with%20buttons%20cards%20inputs%20and%20modals&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/aurora-ui/vue",
+      "demoUrl": "https://aurora-ui.dev"
+    },
+    {
+      "id": "markdown-editor",
+      "name": "Markdown Pro Editor",
+      "description": "专业级 Markdown 编辑器，支持实时预览、语法高亮、数学公式、Mermaid 图表和导出 PDF。",
+      "status": "Public",
+      "techStack": ["Vue 3", "CodeMirror 6", "KaTeX", "Mermaid", "Puppeteer"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=markdown%20editor%20interface%20with%20split%20view%20code%20and%20preview%20panes&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/markdown-pro/editor",
+      "demoUrl": "https://markdown-pro.dev"
+    },
+    {
+      "id": "task-flow",
+      "name": "TaskFlow",
+      "description": "轻量级任务管理和协作工具，支持看板视图、甘特图、时间追踪和团队协作。",
+      "status": "Public",
+      "techStack": ["React", "Redux Toolkit", "Firebase", "React DnD", "Framer Motion"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kanban%20board%20task%20management%20app%20with%20columns%20cards%20and%20drag%20drop&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/taskflow/app",
+      "demoUrl": "https://taskflow.io"
+    },
+    {
+      "id": "legacy-blog-system",
+      "name": "Legacy Blog System",
+      "description": "旧版博客系统，基于 PHP + MySQL 构建，已不再维护，仅供历史存档参考。",
+      "status": "Archived",
+      "techStack": ["PHP 7", "MySQL", "jQuery", "Bootstrap 3", "Apache"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vintage%20blog%20website%20interface%20with%20retro%20design%20elements&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/archive/legacy-blog",
+      "demoUrl": null
+    },
+    {
+      "id": "old-ecommerce",
+      "name": "Old E-Commerce Platform",
+      "description": "早期电商平台原型，使用传统技术栈构建，功能受限，已被新项目替代。",
+      "status": "Archived",
+      "techStack": ["Express.js", "MongoDB", "Vue 2", "Element UI", "Redis"],
+      "previewImage": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=classic%20ecommerce%20store%20front%20with%20product%20listings%20and%20shopping%20cart&image_size=landscape_16_9",
+      "githubUrl": "https://github.com/archive/ecommerce-v1",
+      "demoUrl": null
+    }
+  ]
+}
