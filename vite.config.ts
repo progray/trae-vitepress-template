@@ -1,5 +1,5 @@
 import type { UserConfigExport } from 'vite'
-
+import UnoCSS from 'unocss/vite'
 
 export default (): UserConfigExport => {
   return {
@@ -9,5 +9,8 @@ export default (): UserConfigExport => {
     optimizeDeps: {
       exclude: ['vitepress']
     },
+    plugins: [
+      UnoCSS()
+    ]
   }
 }

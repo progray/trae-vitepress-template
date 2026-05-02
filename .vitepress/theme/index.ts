@@ -2,6 +2,8 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import vpSearch from './components/vp-search.vue'
 import './style/index.scss'
+import '@unocss/reset/tailwind.css'
+import 'uno.css'
 import type { VNode } from 'vue'
 
 /**
