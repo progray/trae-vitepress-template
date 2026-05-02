@@ -24,7 +24,7 @@ function generateProjectsSidebar(): DefaultTheme.SidebarItem[] {
         collapsed: status === 'Archived',
         items: projects.map((project) => ({
           text: project.name,
-          link: `/projects/#${project.id}`
+          link: `/projects/${project.id}`
         }))
       })
     }
