@@ -11,7 +11,7 @@ export const nav = [
   },
   {
     text: '项目',
-    activeMatch: '/projects/',
-    link: '/projects/'
+    activeMatch: '/docs/projects/',
+    link: '/docs/projects/'
   }
 ]

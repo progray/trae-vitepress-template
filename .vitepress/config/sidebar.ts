@@ -9,7 +9,7 @@ function generateProjectsSidebar(): DefaultTheme.SidebarItem[] {
   const sidebarItems: DefaultTheme.SidebarItem[] = [
     {
       text: '项目概览',
-      link: '/projects/',
+      link: '/docs/projects/',
       items: []
     }
   ]
@@ -24,7 +24,7 @@ function generateProjectsSidebar(): DefaultTheme.SidebarItem[] {
         collapsed: status === 'Archived',
         items: projects.map((project) => ({
           text: project.name,
-          link: `/projects/${project.id}`
+          link: `/docs/projects/${project.id}`
         }))
       })
     }
@@ -45,6 +45,6 @@ export const sidebar: DefaultTheme.Sidebar = {
       ]
     }
   ],
-  '/projects/': generateProjectsSidebar()
+  '/docs/projects/': generateProjectsSidebar()
 }
 

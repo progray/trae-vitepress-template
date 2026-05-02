@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch, ref } from 'vue'
+import { useData, useRoute } from 'vitepress'
 import type { Project } from '../types/projects'
 import { useProjects } from '../composables/useProjects'
 import { STATUS_CONFIG } from '../types/projects'
@@ -12,21 +13,23 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const { params } = useData()
+const route = useRoute()
 const { getProjectById, projects } = useProjects()
 
+const currentProjectId = ref<string | undefined>()
+
 const projectIdFromPath = computed(() => {
-  if (typeof window !== 'undefined') {
-    const path = window.location.pathname
-    const segments = path.split('/').filter(Boolean)
-    const lastSegment = segments[segments.length - 1]
-    if (lastSegment && lastSegment !== 'index' && lastSegment !== 'projects') {
-      return lastSegment
-    }
+  const path = route.path
+  const segments = path.split('/').filter(Boolean)
+  const lastSegment = segments[segments.length - 1]
+  if (lastSegment && lastSegment !== 'index' && lastSegment !== 'projects') {
+    return lastSegment
   }
   return undefined
 })
 
-const currentProjectId = computed<string | undefined>(() => {
+function resolveProjectId(): string | undefined {
   const projectIdFromProps = props.project?.id || props.project?.projectId
   if (projectIdFromProps) {
     return projectIdFromProps
@@ -34,24 +37,45 @@ const currentProjectId = computed<string | undefined>(() => {
   if (props.projectId) {
     return props.projectId
   }
+  if (params.value?.projectId) {
+    return params.value.projectId as string
+  }
   if (projectIdFromPath.value) {
     return projectIdFromPath.value
   }
   return undefined
-})
+}
 
-const project = computed<Partial<Project> | undefined>(() => {
-  if (currentProjectId.value) {
-    const fullProject = getProjectById(currentProjectId.value)
+const project = ref<Partial<Project> | undefined>()
+
+function loadProject() {
+  const id = resolveProjectId()
+  if (id) {
+    const fullProject = getProjectById(id)
     if (fullProject) {
-      return fullProject
+      project.value = fullProject
+      currentProjectId.value = id
+      return
     }
   }
   if (projects.length > 0) {
-    return projects[0]
+    project.value = projects[0]
+    currentProjectId.value = projects[0].id
   }
-  return undefined
-})
+}
+
+loadProject()
+
+watch(
+  () => [route.path, params.value, props.projectId, props.project],
+  () => {
+    const newId = resolveProjectId()
+    if (newId !== currentProjectId.value) {
+      loadProject()
+    }
+  },
+  { deep: true }
+)
 
 const statusConfig = computed(() => {
   if (project.value?.status) {
@@ -111,7 +135,7 @@ const statusConfig = computed(() => {
           <div class="glass-card-detail rounded-2xl p-6 md:p-8">
             <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
               <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 11-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
               </svg>
               技术栈
             </h2>
